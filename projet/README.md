@@ -40,8 +40,8 @@ Chaque étape a ses tests, préfixés `TestEtapeN_`. Les fichiers contiennent d�
 la documentation : il te reste à écrire le corps des fonctions marquées `à faire : étape N`.
 
 ```bash
-go test ./projet/... -run Etape1      # tests de l'étape 1 seulement
-go test -race ./projet/...            # tout le projet, avec le détecteur de courses
+./dev go test ./projet/... -run Etape1   # tests de l'étape 1 seulement
+./dev go test -race ./projet/...         # tout le projet, avec le détecteur de courses
 ```
 
 ### Étape 1 · Serveur HTTP, routes, JSON (1 h)
@@ -54,8 +54,8 @@ Fichier : `internal/web/serveur.go` (`NouveauServeur`, `sante`, `listerPrestatio
 - Ordre d'écriture : en-têtes, puis `WriteHeader`, puis corps.
 - Tests sans réseau avec `httptest.NewRecorder`.
 
-Une fois les tests verts, lance-le pour de vrai : `RDV_JETON=x RDV_BASE=memoire go run ./projet/cmd/rdv`, puis
-`curl localhost:8080/prestations`.
+Une fois les tests verts, lance-le pour de vrai : `RDV_JETON=x RDV_BASE=memoire ./dev go run ./projet/cmd/rdv`
+(`compose.yaml` transmet les variables `RDV_*` et publie le port 8080), puis `curl localhost:8080/prestations`.
 
 ### Étape 2 · Métier, validation, erreurs HTTP (1 h 30)
 

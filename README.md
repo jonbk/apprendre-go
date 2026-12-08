@@ -10,9 +10,9 @@ Laravel Go.
 Chaque exercice est livré avec ses tests, et ils échouent au départ. Ton travail est de les faire passer.
 
 ```bash
-go test ./modules/01-bases/          # lance les tests d'un module
-go test ./modules/01-bases/ -run Fizz  # un seul test (le nom est une regexp)
-go test ./modules/01-bases/ -v       # avec le détail de chaque test
+./dev go test ./modules/01-bases/            # lance les tests d'un module
+./dev go test ./modules/01-bases/ -run Fizz  # un seul test (le nom est une regexp)
+./dev go test ./modules/01-bases/ -v         # avec le détail de chaque test
 ```
 
 Une fonction pas encore écrite contient `panic("à faire")` : le test s'arrête dessus et te montre la
@@ -23,14 +23,23 @@ regarde-les **après** avoir trouvé, pour comparer ta version à une écriture 
 git diff main solutions -- modules/01-bases/
 ```
 
-## Installation
+## Installation : Docker seulement
+
+Rien à installer à part Docker. Go 1.27 tourne dans un conteneur (`compose.yaml`), et le script `./dev`
+y lance n'importe quelle commande, depuis le dossier où tu te trouves :
 
 ```bash
-brew install go        # Go 1.27 ou plus récent
-go version
+./dev go version                 # première fois : télécharge l'image golang:1.27
+./dev go test ./modules/01-bases/
+./dev                            # un shell dans le conteneur, pour enchaîner les commandes
 ```
 
-Éditeur : GoLand (JetBrains, le cousin de PhpStorm) ou VS Code avec l'extension Go officielle.
+Les dépendances et le cache de compilation restent dans des volumes Docker : seul le premier lancement est lent.
+Dans ce parcours, toute commande `go …` s'écrit `./dev go …` (ou se tape directement dans le shell de `./dev`).
+
+**Éditeur.** Pour l'autocomplétion et la navigation, l'éditeur a besoin de Go : ouvre le dépôt dans le
+conteneur décrit par `.devcontainer/` (VS Code : « Dev Containers: Reopen in Container » ; GoLand : *Remote
+Development → Dev Containers*). Tout reste dans Docker.
 
 ## Le parcours
 

@@ -52,12 +52,12 @@ bout même si personne n'attend la réponse.
 ## Le détecteur de courses
 
 ```bash
-go test -race ./modules/07-concurrence/
+./dev go test -race ./modules/07-concurrence/
 ```
 
 Il détecte deux goroutines qui accèdent à la même donnée sans synchronisation. Lance-le **toujours** sur du
-code concurrent. Il a besoin d'un compilateur C, ce qui est le cas sur macOS.
+code concurrent. Il a besoin d'un compilateur C : l'image `golang:1.27` (Debian) en contient un.
 
 ## Exercice
 
-Complète `concurrence.go` : `go test -race ./modules/07-concurrence/`.
+Complète `concurrence.go` : `./dev go test -race ./modules/07-concurrence/`.
