@@ -38,7 +38,7 @@ type RendezVous struct {
 // Chevauche dit si deux rendez-vous se recouvrent. Deux créneaux qui se touchent
 // (l'un finit à 10 h, l'autre commence à 10 h) ne se chevauchent pas.
 func (r RendezVous) Chevauche(autre RendezVous) bool {
-	panic("à faire : étape 2")
+	return r.Debut.Before(autre.Fin) && autre.Debut.Before(r.Fin)
 }
 
 // Les erreurs métier. La couche web les traduit en codes HTTP ; le métier, lui,

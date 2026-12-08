@@ -72,17 +72,49 @@ func (m *Memoire) Prestation(_ context.Context, id int64) (rdv.Prestation, error
 }
 
 func (m *Memoire) RendezVousEntre(_ context.Context, debut, fin time.Time) ([]rdv.RendezVous, error) {
-	panic("à faire : étape 2")
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	creneau := rdv.RendezVous{Debut: debut, Fin: fin}
+	// Initialisé non nil : encodé en JSON, un slice nil donne null, un slice vide donne [].
+	liste := []rdv.RendezVous{}
+	for _, r := range m.rendezVous {
+		if r.Chevauche(creneau) {
+			liste = append(liste, r)
+		}
+	}
+	slices.SortFunc(liste, func(a, b rdv.RendezVous) int { return a.Debut.Compare(b.Debut) })
+	return liste, nil
 }
 
 func (m *Memoire) AjouterRendezVous(_ context.Context, r *rdv.RendezVous) error {
-	panic("à faire : étape 2")
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.dernierRendezVous++
+	r.ID = m.dernierRendezVous
+	m.rendezVous[r.ID] = *r
+	return nil
 }
 
 func (m *Memoire) SupprimerRendezVous(_ context.Context, id int64) error {
-	panic("à faire : étape 2")
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if _, ok := m.rendezVous[id]; !ok {
+		return fmt.Errorf("rendez-vous %d : %w", id, rdv.ErrIntrouvable)
+	}
+	delete(m.rendezVous, id)
+	return nil
 }
 
 func (m *Memoire) MarquerRappelEnvoye(_ context.Context, id int64) error {
-	panic("à faire : étape 2")
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	r, ok := m.rendezVous[id]
+	if !ok {
+		return fmt.Errorf("rendez-vous %d : %w", id, rdv.ErrIntrouvable)
+	}
+	// Une map renvoie une COPIE de la valeur : on modifie la copie, puis on la
+	// réécrit. m.rendezVous[id].RappelEnvoye = true ne compile pas.
+	r.RappelEnvoye = true
+	m.rendezVous[id] = r
+	return nil
 }

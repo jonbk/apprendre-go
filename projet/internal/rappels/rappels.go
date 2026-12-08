@@ -30,14 +30,53 @@ type Rappeleur struct {
 // [maintenant, maintenant + Avance) et qui n'en a pas encore reçu, puis le
 // marque comme envoyé. Renvoie le nombre de rappels envoyés.
 func (rp *Rappeleur) Verifier(ctx context.Context) (int, error) {
-	panic("à faire : étape 5")
+	maintenant := time.Now()
+	limite := maintenant.Add(rp.Avance)
+	proches, err := rp.Store.RendezVousEntre(ctx, maintenant, limite)
+	if err != nil {
+		return 0, err
+	}
+	envoyes := 0
+	for _, r := range proches {
+		// RendezVousEntre renvoie aussi ceux qui ont déjà commencé : on les écarte.
+		if r.RappelEnvoye || r.Debut.Before(maintenant) || !r.Debut.Before(limite) {
+			continue
+		}
+		if err := rp.Envoyer(ctx, r); err != nil {
+			// Un échec d'envoi n'arrête pas la boucle : on réessaiera au prochain tour.
+			rp.logger().WarnContext(ctx, "rappel non envoyé", "rendez_vous", r.ID, "erreur", err)
+			continue
+		}
+		if err := rp.Store.MarquerRappelEnvoye(ctx, r.ID); err != nil {
+			return envoyes, err
+		}
+		envoyes++
+	}
+	return envoyes, nil
 }
 
 // Tourner vérifie une première fois tout de suite, puis à chaque Intervalle,
 // jusqu'à l'annulation de ctx. Elle renvoie alors nil : un arrêt demandé n'est
 // pas une erreur.
 func (rp *Rappeleur) Tourner(ctx context.Context) error {
-	panic("à faire : étape 5")
+	// Un Ticker envoie l'heure sur son channel C à intervalle régulier.
+	ticker := time.NewTicker(rp.Intervalle)
+	defer ticker.Stop()
+
+	for {
+		if n, err := rp.Verifier(ctx); err != nil {
+			rp.logger().ErrorContext(ctx, "vérification des rappels", "erreur", err)
+		} else if n > 0 {
+			rp.logger().InfoContext(ctx, "rappels envoyés", "nombre", n)
+		}
+
+		// On attend le prochain tic OU l'annulation, selon ce qui arrive en premier.
+		select {
+		case <-ticker.C:
+		case <-ctx.Done():
+			return nil
+		}
+	}
 }
 
 func (rp *Rappeleur) logger() *slog.Logger {
