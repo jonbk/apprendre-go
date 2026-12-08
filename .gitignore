@@ -1,0 +1,7 @@
+*.sqlite
+*.sqlite-*
+*.out
+/modules/00-outillage/bonjour/bonjour
+/modules/00-outillage/bonjour/bonjour-linux
+.idea/
+.vscode/
