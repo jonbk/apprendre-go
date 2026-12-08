@@ -24,7 +24,7 @@ Tu sais programmer : on ne voit que ce qui **diffère** de PHP. Lis la section �
 
 ## Exercice
 
-Complète `bases.go` jusqu'à ce que `go test ./modules/01-bases/` passe.
+Complète `bases.go` jusqu'à ce que `./dev go test ./modules/01-bases/` passe.
 
 Paquets utiles : `strings` (`Fields`, `ToLower`, `Builder`), `strconv`, `unicode`.
 

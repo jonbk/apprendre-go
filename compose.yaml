@@ -1,0 +1,26 @@
+# Environnement de travail : Go tourne dans un conteneur, rien à installer sur la machine.
+# On ne l'utilise pas directement : le script ./dev s'en charge.
+services:
+  dev:
+    # Image Debian complète, et non alpine : elle contient gcc, nécessaire au
+    # détecteur de courses (go test -race).
+    image: golang:1.27
+    working_dir: /src
+    volumes:
+      - .:/src
+      # Caches persistants : les dépendances et la compilation ne sont pas refaites à chaque lancement.
+      - gomod:/go/pkg/mod
+      - gobuild:/root/.cache/go-build
+    environment:
+      # Variables du projet transmises depuis la machine si elles y sont définies.
+      - RDV_ADRESSE
+      - RDV_BASE
+      - RDV_JETON
+      - RDV_LOG
+      - RDV_RAPPELS
+    ports:
+      - "8080:8080"
+
+volumes:
+  gomod:
+  gobuild:

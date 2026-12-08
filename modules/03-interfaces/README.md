@@ -46,7 +46,7 @@ case string: …                // ici, v est une string
 
 ## Exercice
 
-Complète `formes.go` : `go test ./modules/03-interfaces/`.
+Complète `formes.go` : `./dev go test ./modules/03-interfaces/`.
 
 ## Pour vérifier que tu as compris
 

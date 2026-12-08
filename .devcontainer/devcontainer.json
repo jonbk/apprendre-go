@@ -1,0 +1,18 @@
+{
+  "name": "apprendre-go",
+  "image": "golang:1.27",
+  "forwardPorts": [8080],
+  "mounts": [
+    "source=apprendre-go-gomod,target=/go/pkg/mod,type=volume",
+    "source=apprendre-go-gobuild,target=/root/.cache/go-build,type=volume"
+  ],
+  "postCreateCommand": "go install golang.org/x/tools/gopls@latest",
+  "customizations": {
+    "vscode": {
+      "extensions": ["golang.go"],
+      "settings": {
+        "editor.formatOnSave": true
+      }
+    }
+  }
+}

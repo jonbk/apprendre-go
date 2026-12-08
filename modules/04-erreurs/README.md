@@ -36,4 +36,4 @@ d'une exception qui traverse dix couches sans qu'on la voie.
 
 ## Exercice
 
-Complète `erreurs.go` : `go test ./modules/04-erreurs/`.
+Complète `erreurs.go` : `./dev go test ./modules/04-erreurs/`.

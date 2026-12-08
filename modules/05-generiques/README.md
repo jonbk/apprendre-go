@@ -40,4 +40,4 @@ C'est paresseux, comme un générateur : les valeurs sont produites une à une, 
 
 ## Exercice
 
-Complète `generiques.go` : `go test ./modules/05-generiques/`.
+Complète `generiques.go` : `./dev go test ./modules/05-generiques/`.

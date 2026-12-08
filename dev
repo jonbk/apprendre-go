@@ -1,0 +1,18 @@
+#!/bin/sh
+# Lance une commande dans le conteneur Go, depuis le dossier courant :
+#   ./dev go test ./modules/01-bases/
+#   ./dev go run ./projet/cmd/rdv
+#   ./dev                 (sans argument : un shell dans le conteneur)
+set -eu
+
+racine=$(cd "$(dirname "$0")" && pwd)
+# Le dossier courant, relatif à la racine du dépôt, pour s'y placer dans le conteneur.
+relatif=${PWD#"$racine"}
+
+if [ $# -eq 0 ]; then
+  set -- bash
+fi
+
+# --service-ports publie le port 8080 (projet web) ; --rm supprime le conteneur à la sortie.
+exec docker compose --progress quiet -f "$racine/compose.yaml" run --rm --service-ports \
+  -w "/src$relatif" dev "$@"

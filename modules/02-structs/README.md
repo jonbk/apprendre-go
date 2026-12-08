@@ -39,7 +39,7 @@ c := slices.Clone(a)  // une vraie copie
 
 ## Exercice
 
-Complète `structs.go` : `go test ./modules/02-structs/`.
+Complète `structs.go` : `./dev go test ./modules/02-structs/`.
 
 ## Pour vérifier que tu as compris
 

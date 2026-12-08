@@ -20,10 +20,11 @@ PHPUnit à installer, pas de configuration.
 | Couverture | `go test -cover`, `-coverprofile` | `--coverage-html` |
 
 ```bash
-go test ./modules/06-tests/ -v                       # détail
-go test ./modules/06-tests/ -bench . -benchmem       # benchmarks, avec les allocations
-go test ./modules/06-tests/ -fuzz FuzzSlugifier -fuzztime 20s
-go test ./modules/06-tests/ -coverprofile=c.out && go tool cover -html=c.out
+./dev go test ./modules/06-tests/ -v                    # détail
+./dev go test ./modules/06-tests/ -bench . -benchmem    # benchmarks, avec les allocations
+./dev go test ./modules/06-tests/ -fuzz FuzzSlugifier -fuzztime 20s
+./dev go test ./modules/06-tests/ -coverprofile=c.out
+./dev go tool cover -html=c.out -o couverture.html && open couverture.html
 ```
 
 ## Exercice
